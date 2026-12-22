@@ -67,14 +67,25 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
-    @apply border-border !scroll-smooth;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 6rem;
   }
   button {
     @apply active:outline-none;
+  }
+  ::selection {
+    background: rgba(203, 172, 249, 0.35);
+    color: #fff;
   }
 }
 

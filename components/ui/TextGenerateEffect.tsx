@@ -1,19 +1,21 @@
 "use client";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { motion, stagger, useAnimate } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export const TextGenerateEffect = ({
   words,
   className,
+  id,
 }: {
   words: string;
   className?: string;
+  id?: string;
 }) => {
   const [scope, animate] = useAnimate();
-  let wordsArray = words.split(" ");
+  const wordsArray = words.split(" ");
+
   useEffect(() => {
-    console.log(wordsArray);
     animate(
       "span",
       {
@@ -24,36 +26,29 @@ export const TextGenerateEffect = ({
         delay: stagger(0.2),
       }
     );
-  }, [scope.current]);
-
-  const renderWords = () => {
-    return (
-      <motion.div ref={scope}>
-        {wordsArray.map((word, idx) => {
-          return (
-            <motion.span
-              key={word + idx}
-              // change here if idx is greater than 3, change the text color to #CBACF9
-              className={` ${idx > 3 ? "text-purple" : "dark:text-white text-black"
-                } opacity-0`}
-            >
-              {word}{" "}
-            </motion.span>
-          );
-        })}
-      </motion.div>
-    );
-  };
+  }, [animate, words]);
 
   return (
-    <div className={cn("font-bold", className)}>
-      {/* mt-4 to my-4 */}
-      <div className="my-4">
-        {/* remove  text-2xl from the original */}
-        <div className=" dark:text-white text-black leading-snug tracking-wide">
-          {renderWords()}
-        </div>
-      </div>
-    </div>
+    <h1 id={id} className={cn("font-bold", className)}>
+      <motion.span
+        ref={scope}
+        className="my-4 block leading-snug tracking-wide dark:text-white text-black"
+      >
+        {wordsArray.map((word, idx) => {
+          return (
+            <Fragment key={word + idx}>
+              <motion.span
+                className={`${
+                  idx > 3 ? "text-purple" : "dark:text-white text-black"
+                } inline-block opacity-0`}
+              >
+                {word}
+              </motion.span>
+              {idx < wordsArray.length - 1 ? " " : null}
+            </Fragment>
+          );
+        })}
+      </motion.span>
+    </h1>
   );
 };
